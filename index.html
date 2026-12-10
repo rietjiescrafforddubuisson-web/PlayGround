@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#071514" />
+  <title>Mythwild — Echoes of the Verdant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Mythwild 3D survival world"></canvas>
+    <div class="vignette"></div>
+
+    <section class="topbar hud hidden" id="topbar">
+      <div class="brand-mark"><span class="brand-icon">✦</span><div><b>MYTHWILD</b><small>THE VERDANT FRONTIER</small></div></div>
+      <div class="day-pill"><span class="sun-icon">☼</span><span id="day-label">DAY 01</span><i></i><span id="time-label">07:42</span></div>
+      <button class="icon-button" id="pause-button" aria-label="Pause">Ⅱ</button>
+    </section>
+
+    <section class="left-hud hud hidden" id="left-hud">
+      <div class="player-chip"><div class="avatar-mini" id="avatar-mini">✦</div><div><b id="player-name-hud">Wanderer</b><small id="species-hud">ELVEN • LEVEL 1</small></div></div>
+      <div class="vitals">
+        <div class="vital-row"><span class="vital-icon heart">♥</span><div class="meter"><div class="meter-fill health-fill" id="health-fill"></div></div><b id="health-text">100</b></div>
+        <div class="vital-row"><span class="vital-icon food">◒</span><div class="meter"><div class="meter-fill food-fill" id="food-fill"></div></div><b id="food-text">84</b></div>
+        <div class="vital-row"><span class="vital-icon water">◆</span><div class="meter"><div class="meter-fill water-fill" id="water-fill"></div></div><b id="water-text">72</b></div>
+      </div>
+      <div class="quest-card"><div class="quest-heading"><span>✧</span> THE FIRST SPARK</div><p id="quest-text">Gather wood and stone to begin your sanctuary.</p><div class="quest-progress"><span id="quest-progress"></span></div><small id="quest-count">WOOD 0/6 · STONE 0/4</small></div>
+    </section>
+
+    <section class="right-hud hud hidden" id="right-hud">
+      <div class="weather"><span class="weather-glyph">☀</span><div><b>GOLDEN HOUR</b><small>CALM · 18°C</small></div></div>
+      <div class="resource-list" id="resource-list"><div><span class="resource-dot wood-dot">⌁</span> <b id="wood-count">0</b><small>WOOD</small></div><div><span class="resource-dot stone-dot">◇</span> <b id="stone-count">0</b><small>STONE</small></div><div><span class="resource-dot fiber-dot">❋</span> <b id="fiber-count">0</b><small>FIBER</small></div><div><span class="resource-dot crystal-dot">✦</span> <b id="crystal-count">0</b><small>ESSENCE</small></div></div>
+      <button class="craft-open" id="craft-open"><span>✧</span> CRAFT & BUILD <kbd>C</kbd></button>
+    </section>
+
+    <div class="crosshair hud hidden" id="crosshair"><span></span><i></i></div>
+    <div class="world-prompt hud hidden" id="world-prompt"></div>
+    <div class="toast" id="toast"></div>
+
+    <section class="bottom-hud hud hidden" id="bottom-hud">
+      <div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><i></i><kbd>SPACE</kbd><span>JUMP</span><i></i><kbd>F</kbd><span>GATHER</span></div>
+      <div class="hotbar" id="hotbar">
+        <button class="slot active" data-slot="0"><em>1</em><span class="slot-symbol">⌁</span><small>HAND</small></button>
+        <button class="slot" data-slot="1"><em>2</em><span class="slot-symbol">⚒</span><small>HATCHET</small></button>
+        <button class="slot" data-slot="2"><em>3</em><span class="slot-symbol">⌁</span><small>PICK</small></button>
+        <button class="slot" data-slot="3"><em>4</em><span class="slot-symbol">➶</span><small>STAFF</small></button>
+        <button class="slot" data-slot="4"><em>5</em><span class="slot-symbol">▱</span><small>BUILD</small></button>
+        <button class="slot" data-slot="5"><em>6</em><span class="slot-symbol">✧</span><small>CHARM</small></button>
+      </div>
+      <div class="hotbar-label"><span id="selected-item">BARE HANDS</span><small>SCROLL OR PRESS 1—6</small></div>
+    </section>
+
+    <div class="interaction-label hud hidden" id="interaction-label"><span class="keycap">E</span><span id="interaction-text">Gather</span></div>
+
+    <section class="start-screen" id="start-screen">
+      <div class="start-backdrop"></div>
+      <div class="start-content">
+        <div class="start-brand"><span>✦</span> A MYTHWILD TALE</div>
+        <h1>THE WILD<br><em>REMEMBERS.</em></h1>
+        <p class="start-copy">A living world waits beyond the veil.<br>Find your magic. Make a home. Leave a legend.</p>
+        <div class="character-picker">
+          <div class="picker-heading"><span>CHOOSE YOUR FORM</span><small>YOUR STORY, YOUR SHAPE</small></div>
+          <div class="form-options" id="form-options">
+            <button class="form-card selected" data-form="elf"><span class="form-art elf-art">♙</span><b>ELVEN</b><small>GRACEFUL · ARCANE</small></button>
+            <button class="form-card" data-form="human"><span class="form-art human-art">♟</span><b>HUMAN</b><small>STEADFAST · BOLD</small></button>
+            <button class="form-card" data-form="fae"><span class="form-art fae-art">❋</span><b>FAE</b><small>WILD · WINGED</small></button>
+            <button class="form-card" data-form="stonekin"><span class="form-art stone-art">◈</span><b>STONEKIN</b><small>ANCIENT · MIGHTY</small></button>
+          </div>
+          <div class="customize-row"><div class="gender-switch"><button class="gender selected" data-gender="feminine">♀</button><button class="gender" data-gender="masculine">♂</button></div><span>BODY SHAPE</span><div class="color-picker"><button class="swatch active" data-color="#ad785e" style="--swatch:#ad785e"></button><button class="swatch" data-color="#f0c5a1" style="--swatch:#f0c5a1"></button><button class="swatch" data-color="#805440" style="--swatch:#805440"></button><button class="swatch" data-color="#d89a6b" style="--swatch:#d89a6b"></button></div><span class="hair-label">HAIR</span><button class="hair-choice" id="hair-choice">MOON SILVER <span>⌄</span></button></div>
+        </div>
+        <button class="begin-button" id="begin-button">ENTER THE WILDS <span>⟶</span></button>
+        <div class="start-foot"><span>✦</span> SOLO SURVIVAL · NO TWO JOURNEYS ALIKE</div>
+      </div>
+      <div class="start-side-note">THE GREENVEIL IS CALLING <span>✧</span></div>
+    </section>
+
+    <section class="modal hidden" id="craft-modal">
+      <div class="modal-card craft-card"><button class="close-modal" data-close="craft-modal">×</button><div class="eyebrow">A WANDERER'S WORKBENCH</div><h2>Make it <em>yours.</em></h2><p class="modal-intro">Gather the wild. Shape a life.</p>
+        <div class="craft-tabs"><button class="tab active" data-tab="tools">TOOLS</button><button class="tab" data-tab="building">BUILDING</button><button class="tab" data-tab="magic">MAGIC</button></div>
+        <div class="recipe-grid" id="recipe-grid"></div><div class="craft-note">Materials are gathered from the world. Press <kbd>F</kbd> near a resource node.</div>
+      </div>
+    </section>
+    <section class="modal hidden" id="pause-modal"><div class="modal-card pause-card"><button class="close-modal" data-close="pause-modal">×</button><div class="eyebrow">THE WORLD CAN WAIT</div><h2>Take a <em>breath.</em></h2><p>Your story is saved in this session.</p><button class="begin-button resume-button" id="resume-button">BACK TO THE WILDS <span>⟶</span></button><div class="pause-controls">WASD move <span>·</span> Mouse look <span>·</span> F gather <span>·</span> C craft</div></div></section>
+    <div class="mobile-controls hud hidden" id="mobile-controls"><div class="joystick" id="joystick"><div class="joy-knob"></div></div><button id="mobile-gather">✦<small>GATHER</small></button><button id="mobile-jump">↑<small>JUMP</small></button><div class="look-pad" id="look-pad">LOOK</div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
