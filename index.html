@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#101d1c">
+<title>Wildwood — A little survival adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <div id="scene"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Wildwood home"><span class="brand-mark">✳</span><span>WILDWOOD<small>FIELD NOTES&nbsp; / &nbsp;DAY 01</small></span></a>
+    <div class="top-center"><span class="weather-icon">☀</span><span id="weather">CLEAR SKIES</span><i></i><span id="clock">08:42 AM</span></div>
+    <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button>
+  </header>
+  <section class="mission-card glass">
+    <div class="eyebrow"><span class="live-dot"></span> YOUR FIRST MORNING</div>
+    <h1>A fresh start.</h1><p>Gather what you need.<br>Make this island yours.</p>
+    <div class="quest-line"><span class="quest-icon">✧</span><div><b>SETTLE IN</b><small>Collect 3 wood, 2 stone &amp; 3 berries</small></div><span class="quest-count" id="questCount">0 / 8</span></div>
+    <div class="quest-progress"><span id="questBar"></span></div>
+    <div class="mission-tip"><span>✦</span> Look for a soft glow near things you can gather.</div>
+  </section>
+  <div class="right-stack">
+    <section class="vitals glass">
+      <div class="vital-row"><span class="vital-icon heart">♥</span><div class="vital-copy"><span>HEALTH</span><b id="healthNum">100</b></div><div class="vital-track"><i id="healthBar"></i></div></div>
+      <div class="vital-row"><span class="vital-icon food">◒</span><div class="vital-copy"><span>HUNGER</span><b id="hungerNum">92</b></div><div class="vital-track"><i id="hungerBar"></i></div></div>
+      <div class="vital-row"><span class="vital-icon water">◌</span><div class="vital-copy"><span>THIRST</span><b id="thirstNum">86</b></div><div class="vital-track"><i id="thirstBar"></i></div></div>
+    </section>
+    <section class="nearby glass" id="nearby"><div class="nearby-label">NEARBY</div><div class="nearby-main"><span class="nearby-symbol" id="nearbyIcon">✧</span><span id="nearbyName">Explore the island</span></div><small id="nearbyHint">WASD to walk · mouse to look</small></section>
+    <section class="map-card glass"><div class="map-heading"><span>YOUR ISLAND</span><span class="map-live"><i></i> LIVE</span></div><div class="minimap" id="minimap"><div class="map-water"></div><div class="map-land"></div><div id="mapDots"></div><span class="map-player" id="mapPlayer"></span><span class="map-north">N</span></div><div class="map-foot"><span>WHISPERING COVE</span><span>🌿&nbsp; MILD</span></div></section>
+  </div>
+  <div class="crosshair"><span></span><span></span></div>
+  <div class="interact-prompt" id="prompt"><kbd>E</kbd><span>Gather</span></div>
+  <div class="toast" id="toast"><span>✦</span><span id="toastText">Picked up 1 wood</span></div>
+  <div class="bottom-ui">
+    <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><i></i><kbd>SHIFT</kbd><span>SPRINT</span></div>
+    <div class="hotbar-wrap"><div class="hotbar" id="hotbar"></div><div class="hotbar-caption"><span>YOUR PACK</span><span>1 – 5 SELECT</span></div></div>
+    <button class="craft-btn" id="craftBtn"><span class="craft-icon">⌘</span><span>CRAFT</span><kbd>C</kbd><span class="craft-dot" id="craftDot"></span></button>
+  </div>
+  <div class="mobile-controls"><div class="joystick" id="joystick"><div class="joy-knob" id="joyKnob"></div></div><button id="mobileGather">✧<small>GATHER</small></button></div>
+  <div class="craft-modal" id="craftModal"><div class="craft-panel glass"><button class="close-btn" id="closeCraft">×</button><div class="eyebrow">A LITTLE RESOURCEFULNESS</div><h2>Make something useful.</h2><p>Simple things, made by hand.</p><div class="recipe" id="campRecipe"><div class="recipe-icon camp-icon">♨</div><div class="recipe-info"><b>Campfire</b><small>Stay warm. Cook a little.</small><span class="ingredients"><i>🪵 <b id="woodCost">0</b> / 3</i><i>🪨 <b id="stoneCost">0</b> / 2</i></span></div><button class="make-btn" id="makeCamp">MAKE <span>→</span></button></div><div class="recipe"><div class="recipe-icon snack-icon">✿</div><div class="recipe-info"><b>Berry snack</b><small>A quick little pick-me-up.</small><span class="ingredients"><i>🫐 <b id="berryCost">0</b> / 2</i></span></div><button class="make-btn" id="makeSnack">MAKE <span>→</span></button></div><div class="craft-note">Recipes are simple. The good stuff takes a little exploring.</div></div></div>
+  <div class="welcome" id="welcome"><div class="welcome-card"><div class="welcome-sun">☼</div><span class="eyebrow">A QUIET CORNER OF THE WORLD</span><h2>Welcome to<br><em>Whispering Cove.</em></h2><p>It’s a lovely day to start over.<br>Take a breath. See what you can find.</p><button id="startBtn">STEP INTO THE WILD <span>→</span></button><small>WASD to walk · Mouse to look · E to gather</small></div></div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
